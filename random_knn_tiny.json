@@ -1,0 +1,5 @@
+{
+  "mode": "knn",
+  "encoder_path": "random.pt",
+  "run_name": "random_knn_tiny"
+}

@@ -1,0 +1,5 @@
+{
+  "mode": "knn",
+  "encoder_path": "dae_s42.pt",
+  "run_name": "dae_s42_knn_tiny"
+}

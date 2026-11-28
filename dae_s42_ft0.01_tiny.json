@@ -1,0 +1,7 @@
+{
+  "mode": "finetune",
+  "epochs": 15,
+  "label_fraction": 0.01,
+  "encoder_path": "dae_s42.pt",
+  "run_name": "dae_s42_ft0.01_tiny"
+}

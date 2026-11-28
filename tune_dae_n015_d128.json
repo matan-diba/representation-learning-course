@@ -1,0 +1,10 @@
+{
+  "mode": "pretrain",
+  "epochs": 20,
+  "noise_std": 0.15,
+  "mask_ratio": 0,
+  "latent_dim": 128,
+  "seed": 42,
+  "encoder_path": "tune_dae_n015_d128.pt",
+  "run_name": "tune_dae_n015_d128"
+}

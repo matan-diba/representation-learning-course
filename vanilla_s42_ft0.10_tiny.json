@@ -1,0 +1,7 @@
+{
+  "mode": "finetune",
+  "epochs": 15,
+  "label_fraction": 0.1,
+  "encoder_path": "vanilla_s42.pt",
+  "run_name": "vanilla_s42_ft0.10_tiny"
+}
