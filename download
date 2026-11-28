@@ -1,7 +1,0 @@
-__pycache__/
-*.pyc
-dataset/
-checkpoints/
-*.pt
-*.ckpt
-.ipynb_checkpoints/
