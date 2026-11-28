@@ -1,0 +1,7 @@
+{
+  "mode": "finetune",
+  "epochs": 15,
+  "transfer": "CIFAR100",
+  "encoder_path": "dae_s42.pt",
+  "run_name": "dae_s42_ft_c100"
+}

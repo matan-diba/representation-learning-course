@@ -1,0 +1,6 @@
+{
+  "mode": "supervised",
+  "epochs": 15,
+  "transfer": "CIFAR100",
+  "run_name": "sup_c100"
+}

@@ -1,0 +1,5 @@
+{
+  "mode": "knn",
+  "encoder_path": "vanilla_s42.pt",
+  "run_name": "vanilla_s42_knn_tiny"
+}

@@ -1,0 +1,10 @@
+{
+  "mode": "pretrain",
+  "epochs": 50,
+  "noise_std": 0.15,
+  "mask_ratio": 0.15,
+  "latent_dim": 256,
+  "seed": 43,
+  "encoder_path": "dae_s43.pt",
+  "run_name": "dae_s43"
+}

@@ -1,0 +1,7 @@
+{
+  "mode": "finetune",
+  "epochs": 15,
+  "transfer": "CIFAR100",
+  "encoder_path": "vanilla_s42.pt",
+  "run_name": "vanilla_s42_ft_c100"
+}

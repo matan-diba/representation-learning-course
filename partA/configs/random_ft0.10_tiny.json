@@ -1,0 +1,7 @@
+{
+  "mode": "finetune",
+  "epochs": 15,
+  "label_fraction": 0.1,
+  "encoder_path": "random.pt",
+  "run_name": "random_ft0.10_tiny"
+}
