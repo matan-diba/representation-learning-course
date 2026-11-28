@@ -1,7 +1,0 @@
-{
-  "mode": "linear_probe",
-  "epochs": 15,
-  "transfer": "CIFAR100",
-  "encoder_path": "dae_s42.pt",
-  "run_name": "dae_s42_lp_c100"
-}

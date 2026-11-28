@@ -1,7 +1,0 @@
-{
-  "mode": "finetune",
-  "epochs": 15,
-  "transfer": "CIFAR100",
-  "encoder_path": "random.pt",
-  "run_name": "random_ft_c100"
-}

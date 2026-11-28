@@ -1,7 +1,0 @@
-{
-  "mode": "supervised",
-  "epochs": 15,
-  "lr": 0.0003,
-  "label_fraction": 0.1,
-  "run_name": "sup_lr3e4_0.10"
-}

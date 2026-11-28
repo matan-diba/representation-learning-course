@@ -1,6 +1,0 @@
-{
-  "mode": "knn",
-  "transfer": "CIFAR100",
-  "encoder_path": "random.pt",
-  "run_name": "random_knn_c100"
-}

@@ -1,6 +1,0 @@
-{
-  "mode": "linear_probe",
-  "epochs": 15,
-  "encoder_path": "random.pt",
-  "run_name": "random_lp_tiny"
-}
