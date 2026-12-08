@@ -58,12 +58,16 @@ LOSS_NAMES = ("nt_xent", "nt_logistic", "dcl", "triplet")
 
 
 def compute_loss(name, z1, z2, temperature, margin):
-    if name == "nt_xent":
-        return nt_xent_loss(z1, z2, temperature)
-    if name == "nt_logistic":
-        return nt_logistic_loss(z1, z2, temperature)
-    if name == "dcl":
-        return dcl_loss(z1, z2, temperature)
-    if name == "triplet":
+    if name not in LOSS_NAMES:
+        raise ValueError(f"unknown loss {name!r}; choose from {LOSS_NAMES}")
+    # Always compute the loss in float32: under mixed precision (16-mixed) the matmul would
+    # otherwise be done in fp16, where the -1e9 mask value overflows.
+    with torch.autocast(device_type=z1.device.type, enabled=False):
+        z1, z2 = z1.float(), z2.float()
+        if name == "nt_xent":
+            return nt_xent_loss(z1, z2, temperature)
+        if name == "nt_logistic":
+            return nt_logistic_loss(z1, z2, temperature)
+        if name == "dcl":
+            return dcl_loss(z1, z2, temperature)
         return triplet_loss(z1, z2, margin)
-    raise ValueError(f"unknown loss {name!r}; choose from {LOSS_NAMES}")

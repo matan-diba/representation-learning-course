@@ -68,16 +68,19 @@ def run():
     model = SimCLR(1e-3, 64, 32, "nt_xent", 0.2, 0.5).to(dev)
     opt = torch.optim.Adam(model.parameters(), 1e-3)
     aug = Augment("crop,flip,color,gray,blur")
-    losses = []
-    for _ in range(5):
-        z = model.projector(model.encoder(torch.cat([aug(x), aug(x)])))
-        loss = compute_loss("nt_xent", *z.float().chunk(2), 0.2, 0.5)
-        opt.zero_grad()
-        loss.backward()
-        opt.step()
-        losses.append(loss.item())
-    assert all(l == l for l in losses)
-    print(f"  SimCLR steps ok  (loss {losses[0]:.3f} -> {losses[-1]:.3f})")
+    # Same precision as the real training (16-mixed on a GPU), for every loss: this catches fp16 overflows.
+    for name in LOSS_NAMES:
+        losses = []
+        for _ in range(3):
+            with torch.autocast(device_type=torch.device(dev).type, dtype=torch.float16, enabled=(dev == "cuda")):
+                z = model.projector(model.encoder(torch.cat([aug(x), aug(x)])))
+                loss = compute_loss(name, *z.chunk(2), 0.2, 0.5)
+            opt.zero_grad()
+            loss.backward()
+            opt.step()
+            losses.append(loss.item())
+        assert all(l == l and abs(l) < 1e6 for l in losses), (name, losses)
+        print(f"  SimCLR steps ok with {name:<12} (loss {losses[0]:.3f} -> {losses[-1]:.3f}, autocast={dev == 'cuda'})")
     m = ssl_metrics(model, (x.cpu() * 255).byte(), aug, batch_size=8)
     print("  ssl_metrics ok:", {k: round(v, 4) for k, v in m.items()})
     print("SELFTEST OK")
