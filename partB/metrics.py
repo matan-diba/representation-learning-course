@@ -27,8 +27,11 @@ def zstd(z):
 @torch.no_grad()
 def ssl_metrics(model, images_u8, augment, batch_size=500):
     """alignment from two augmented views, uniformity and std from the clean images."""
+    # After trainer.fit Lightning moves the model back to the CPU and evaluate_knn only moves the encoder
+    # to the GPU, so put the WHOLE model (encoder + projector) on one device explicitly.
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    model.to(device)
     model.eval()
-    device = next(model.parameters()).device
     z_clean, a_vals = [], []
     for start in range(0, images_u8.shape[0], batch_size):
         x = images_u8[start:start + batch_size].to(device).float() / 255.0

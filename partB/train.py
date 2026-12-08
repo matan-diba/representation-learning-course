@@ -117,12 +117,19 @@ def main():
         )
         trainer.fit(model, dm)
         torch.save(model.encoder.state_dict(), enc_path)
+        torch.save(model.projector.state_dict(), enc_path.replace(".pt", "_proj.pt"))
 
         dm.setup()
         knn_val = evaluate_knn(model.encoder, dm.bank_dataloader(), dm.val_dataloader(), num_classes=config.NUM_CLASSES)
         knn_test = (evaluate_knn(model.encoder, dm.bank_dataloader(), dm.test_dataloader(), num_classes=config.NUM_CLASSES)
                     if args.eval_test else None)
-        m = ssl_metrics(model, dm.val_images(), aug)
+        try:
+            m = ssl_metrics(model, dm.val_images(), aug)
+        except Exception as e:      # never lose the k-NN result because of a metrics problem
+            import traceback
+            traceback.print_exc()
+            print(f"[warning] ssl_metrics failed: {e}")
+            m = {"alignment": float("nan"), "uniformity": float("nan"), "z_std": float("nan"), "z_std_scaled": float("nan")}
         aug_str = ",".join(parse_recipe(args.aug)) or "none"
         extra = f" margin={args.margin}" if args.loss == "triplet" else ""
         test_str = f"{knn_test:.4f}" if knn_test is not None else "n/a"
