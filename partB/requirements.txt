@@ -1,0 +1,9 @@
+torch
+torchvision
+pytorch-lightning
+torchmetrics
+tensorboard
+matplotlib
+datasets
+numpy
+pillow
