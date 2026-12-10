@@ -1,0 +1,10 @@
+{
+  "mode": "pretrain",
+  "loss": "dcl",
+  "temperature": 0.02,
+  "aug": "crop,flip,color,gray,blur",
+  "epochs": 100,
+  "eval_test": true,
+  "encoder_path": "final_dcl.pt",
+  "run_name": "final_dcl"
+}

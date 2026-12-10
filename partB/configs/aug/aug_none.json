@@ -1,0 +1,9 @@
+{
+  "mode": "pretrain",
+  "loss": "nt_xent",
+  "temperature": 0.05,
+  "aug": "none",
+  "epochs": 30,
+  "encoder_path": "aug_none.pt",
+  "run_name": "aug_none"
+}

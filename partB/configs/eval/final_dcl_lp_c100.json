@@ -1,0 +1,6 @@
+{
+  "mode": "linear_probe",
+  "transfer": "CIFAR100",
+  "encoder_path": "final_dcl.pt",
+  "run_name": "final_dcl_lp_c100"
+}

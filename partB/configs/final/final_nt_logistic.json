@@ -1,0 +1,10 @@
+{
+  "mode": "pretrain",
+  "loss": "nt_logistic",
+  "temperature": 0.2,
+  "aug": "crop,flip,color,gray,blur",
+  "epochs": 100,
+  "eval_test": true,
+  "encoder_path": "final_nt_logistic.pt",
+  "run_name": "final_nt_logistic"
+}

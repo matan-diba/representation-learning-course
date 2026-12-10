@@ -1,0 +1,54 @@
+RESULT | tune_dcl_t0.1 | loss=dcl tau=0.1 aug=crop,flip,color,gray,blur bs=256 ep=30 seed=42 | Val k-NN: 0.1639 | Test k-NN: n/a | align=0.6697 unif=-3.8201 zstd=0.0881 zstd_scaled=0.997
+RESULT | tune_dcl_t0.2 | loss=dcl tau=0.2 aug=crop,flip,color,gray,blur bs=256 ep=30 seed=42 | Val k-NN: 0.1515 | Test k-NN: n/a | align=0.5526 unif=-3.6794 zstd=0.0879 zstd_scaled=0.994
+RESULT | tune_dcl_t0.5 | loss=dcl tau=0.5 aug=crop,flip,color,gray,blur bs=256 ep=30 seed=42 | Val k-NN: 0.1339 | Test k-NN: n/a | align=0.4263 unif=-3.2855 zstd=0.0876 zstd_scaled=0.991
+RESULT | tune_nt_logistic_t0.1 | loss=nt_logistic tau=0.1 aug=crop,flip,color,gray,blur bs=256 ep=30 seed=42 | Val k-NN: 0.1337 | Test k-NN: n/a | align=1.0139 unif=-3.8651 zstd=0.0880 zstd_scaled=0.996
+RESULT | tune_nt_logistic_t0.2 | loss=nt_logistic tau=0.2 aug=crop,flip,color,gray,blur bs=256 ep=30 seed=42 | Val k-NN: 0.1490 | Test k-NN: n/a | align=0.7416 unif=-3.7932 zstd=0.0879 zstd_scaled=0.995
+RESULT | tune_nt_logistic_t0.5 | loss=nt_logistic tau=0.5 aug=crop,flip,color,gray,blur bs=256 ep=30 seed=42 | Val k-NN: 0.1334 | Test k-NN: n/a | align=0.4696 unif=-3.3575 zstd=0.0873 zstd_scaled=0.988
+RESULT | tune_nt_xent_t0.1 | loss=nt_xent tau=0.1 aug=crop,flip,color,gray,blur bs=256 ep=30 seed=42 | Val k-NN: 0.1657 | Test k-NN: n/a | align=0.6366 unif=-3.7738 zstd=0.0880 zstd_scaled=0.996
+RESULT | tune_nt_xent_t0.2 | loss=nt_xent tau=0.2 aug=crop,flip,color,gray,blur bs=256 ep=30 seed=42 | Val k-NN: 0.1519 | Test k-NN: n/a | align=0.5506 unif=-3.6714 zstd=0.0880 zstd_scaled=0.995
+RESULT | tune_nt_xent_t0.5 | loss=nt_xent tau=0.5 aug=crop,flip,color,gray,blur bs=256 ep=30 seed=42 | Val k-NN: 0.1315 | Test k-NN: n/a | align=0.4264 unif=-3.2840 zstd=0.0877 zstd_scaled=0.992
+RESULT | tune_nt_xent_t0.05 | loss=nt_xent tau=0.05 aug=crop,flip,color,gray,blur bs=256 ep=30 seed=42 | Val k-NN: 0.1738 | Test k-NN: n/a | align=0.6399 unif=-3.6352 zstd=0.0865 zstd_scaled=0.979
+RESULT | tune_dcl_t0.05 | loss=dcl tau=0.05 aug=crop,flip,color,gray,blur bs=256 ep=30 seed=42 | Val k-NN: 0.1682 | Test k-NN: n/a | align=0.7960 unif=-3.8783 zstd=0.0882 zstd_scaled=0.998
+RESULT | tune_nt_xent_t0.02 | loss=nt_xent tau=0.02 aug=crop,flip,color,gray,blur bs=256 ep=30 seed=42 | Val k-NN: 0.1791 | Test k-NN: n/a | align=0.2800 unif=-1.7999 zstd=0.0601 zstd_scaled=0.680
+RESULT | tune_dcl_t0.02 | loss=dcl tau=0.02 aug=crop,flip,color,gray,blur bs=256 ep=30 seed=42 | Val k-NN: 0.1696 | Test k-NN: n/a | align=0.8516 unif=-3.8901 zstd=0.0882 zstd_scaled=0.998
+RESULT | aug_blur | loss=nt_xent tau=0.05 aug=blur bs=256 ep=30 seed=42 | Val k-NN: 0.0783 | Test k-NN: n/a | align=0.0078 unif=-3.9017 zstd=0.0883 zstd_scaled=0.999
+RESULT | aug_color+blur | loss=nt_xent tau=0.05 aug=color,blur bs=256 ep=30 seed=42 | Val k-NN: 0.0302 | Test k-NN: n/a | align=0.0703 unif=-3.8290 zstd=0.0880 zstd_scaled=0.996
+RESULT | aug_color+gray | loss=nt_xent tau=0.05 aug=color,gray bs=256 ep=30 seed=42 | Val k-NN: 0.0191 | Test k-NN: n/a | align=0.0554 unif=-3.8149 zstd=0.0880 zstd_scaled=0.996
+RESULT | aug_color | loss=nt_xent tau=0.05 aug=color bs=256 ep=30 seed=42 | Val k-NN: 0.0216 | Test k-NN: n/a | align=0.0552 unif=-3.8149 zstd=0.0881 zstd_scaled=0.996
+RESULT | aug_crop+blur | loss=nt_xent tau=0.05 aug=crop,blur bs=256 ep=30 seed=42 | Val k-NN: 0.1421 | Test k-NN: n/a | align=0.2915 unif=-3.8287 zstd=0.0881 zstd_scaled=0.996
+RESULT | aug_crop+color | loss=nt_xent tau=0.05 aug=crop,color bs=256 ep=30 seed=42 | Val k-NN: 0.2025 | Test k-NN: n/a | align=0.5538 unif=-3.6906 zstd=0.0870 zstd_scaled=0.984
+RESULT | aug_crop+flip+color+gray+blur | loss=nt_xent tau=0.05 aug=crop,flip,color,gray,blur bs=256 ep=30 seed=42 | Val k-NN: 0.1738 | Test k-NN: n/a | align=0.6399 unif=-3.6352 zstd=0.0865 zstd_scaled=0.979
+RESULT | aug_crop+flip | loss=nt_xent tau=0.05 aug=crop,flip bs=256 ep=30 seed=42 | Val k-NN: 0.1488 | Test k-NN: n/a | align=0.2666 unif=-3.8216 zstd=0.0880 zstd_scaled=0.996
+RESULT | aug_crop+gray | loss=nt_xent tau=0.05 aug=crop,gray bs=256 ep=30 seed=42 | Val k-NN: 0.1628 | Test k-NN: n/a | align=0.3951 unif=-3.7501 zstd=0.0875 zstd_scaled=0.989
+RESULT | aug_crop | loss=nt_xent tau=0.05 aug=crop bs=256 ep=30 seed=42 | Val k-NN: 0.1488 | Test k-NN: n/a | align=0.2706 unif=-3.8266 zstd=0.0880 zstd_scaled=0.996
+RESULT | aug_flip+blur | loss=nt_xent tau=0.05 aug=flip,blur bs=256 ep=30 seed=42 | Val k-NN: 0.0857 | Test k-NN: n/a | align=0.0191 unif=-3.9086 zstd=0.0883 zstd_scaled=0.999
+RESULT | aug_flip+color | loss=nt_xent tau=0.05 aug=flip,color bs=256 ep=30 seed=42 | Val k-NN: 0.0279 | Test k-NN: n/a | align=0.0754 unif=-3.8420 zstd=0.0881 zstd_scaled=0.997
+RESULT | aug_flip+gray | loss=nt_xent tau=0.05 aug=flip,gray bs=256 ep=30 seed=42 | Val k-NN: 0.0581 | Test k-NN: n/a | align=0.0174 unif=-3.9112 zstd=0.0883 zstd_scaled=0.999
+RESULT | aug_flip | loss=nt_xent tau=0.05 aug=flip bs=256 ep=30 seed=42 | Val k-NN: 0.0854 | Test k-NN: n/a | align=0.0173 unif=-3.9098 zstd=0.0883 zstd_scaled=0.999
+RESULT | aug_gray+blur | loss=nt_xent tau=0.05 aug=gray,blur bs=256 ep=30 seed=42 | Val k-NN: 0.0476 | Test k-NN: n/a | align=0.0080 unif=-3.9010 zstd=0.0883 zstd_scaled=0.999
+RESULT | aug_gray+blur | loss=nt_xent tau=0.05 aug=gray,blur bs=256 ep=30 seed=42 | Val k-NN: 0.0476 | Test k-NN: n/a | align=0.0080 unif=-3.9010 zstd=0.0883 zstd_scaled=0.999
+RESULT | aug_gray | loss=nt_xent tau=0.05 aug=gray bs=256 ep=30 seed=42 | Val k-NN: 0.0478 | Test k-NN: n/a | align=0.0021 unif=-3.8937 zstd=0.0883 zstd_scaled=0.999
+RESULT | aug_none | loss=nt_xent tau=0.05 aug=none bs=256 ep=30 seed=42 | Val k-NN: 0.0639 | Test k-NN: n/a | align=0.0000 unif=-3.8964 zstd=0.0883 zstd_scaled=0.999
+RESULT | bs64_dcl | loss=dcl tau=0.02 aug=crop,flip,color,gray,blur bs=64 ep=30 seed=42 | Val k-NN: 0.1576 | Test k-NN: n/a | align=0.7789 unif=-3.8743 zstd=0.0882 zstd_scaled=0.998
+RESULT | bs64_nt_logistic | loss=nt_logistic tau=0.2 aug=crop,flip,color,gray,blur bs=64 ep=30 seed=42 | Val k-NN: 0.1507 | Test k-NN: n/a | align=0.6962 unif=-3.7829 zstd=0.0880 zstd_scaled=0.996
+RESULT | bs64_nt_xent | loss=nt_xent tau=0.05 aug=crop,flip,color,gray,blur bs=64 ep=30 seed=42 | Val k-NN: 0.1598 | Test k-NN: n/a | align=0.5379 unif=-3.4523 zstd=0.0848 zstd_scaled=0.960
+RESULT | final_dcl | loss=dcl tau=0.02 aug=crop,flip,color,gray,blur bs=256 ep=100 seed=42 | Val k-NN: 0.2031 | Test k-NN: 0.1959 | align=0.8069 unif=-3.9126 zstd=0.0883 zstd_scaled=0.999
+RESULT | final_nt_logistic | loss=nt_logistic tau=0.2 aug=crop,flip,color,gray,blur bs=256 ep=100 seed=42 | Val k-NN: 0.1937 | Test k-NN: 0.1865 | align=0.6652 unif=-3.8465 zstd=0.0881 zstd_scaled=0.996
+RESULT | final_nt_xent_best_aug | loss=nt_xent tau=0.05 aug=crop,color bs=256 ep=100 seed=42 | Val k-NN: 0.2266 | Test k-NN: 0.2320 | align=0.5326 unif=-3.7645 zstd=0.0874 zstd_scaled=0.989
+RESULT | final_nt_xent | loss=nt_xent tau=0.05 aug=crop,flip,color,gray,blur bs=256 ep=100 seed=42 | Val k-NN: 0.2122 | Test k-NN: 0.2093 | align=0.6470 unif=-3.7572 zstd=0.0874 zstd_scaled=0.989
+KNN | final_dcl_knn_c100 | transfer=CIFAR100 | Val: 0.3988 | Test: 0.3976
+KNN | final_dcl_knn_tiny | transfer=None | Val: 0.2031 | Test: 0.1959
+DOWNSTREAM | final_dcl_lp_c100 (linear_probe, transfer=CIFAR100) | Top-1: 0.3494 | Top-5: 0.6392
+DOWNSTREAM | final_dcl_lp_tiny (linear_probe, transfer=None) | Top-1: 0.1526 | Top-5: 0.3539
+KNN | final_nt_logistic_knn_c100 | transfer=CIFAR100 | Val: 0.3650 | Test: 0.3632
+KNN | final_nt_logistic_knn_tiny | transfer=None | Val: 0.1937 | Test: 0.1865
+DOWNSTREAM | final_nt_logistic_lp_c100 (linear_probe, transfer=CIFAR100) | Top-1: 0.3527 | Top-5: 0.6511
+DOWNSTREAM | final_nt_logistic_lp_tiny (linear_probe, transfer=None) | Top-1: 0.1701 | Top-5: 0.3926
+KNN | final_nt_xent_best_aug_knn_c100 | transfer=CIFAR100 | Val: 0.3966 | Test: 0.3866
+KNN | final_nt_xent_best_aug_knn_tiny | transfer=None | Val: 0.2266 | Test: 0.2320
+DOWNSTREAM | final_nt_xent_best_aug_lp_c100 (linear_probe, transfer=CIFAR100) | Top-1: 0.3544 | Top-5: 0.6524
+DOWNSTREAM | final_nt_xent_best_aug_lp_tiny (linear_probe, transfer=None) | Top-1: 0.1641 | Top-5: 0.3743
+KNN | final_nt_xent_knn_c100 | transfer=CIFAR100 | Val: 0.3876 | Test: 0.3946
+KNN | final_nt_xent_knn_tiny | transfer=None | Val: 0.2122 | Test: 0.2093
+DOWNSTREAM | final_nt_xent_lp_c100 (linear_probe, transfer=CIFAR100) | Top-1: 0.3471 | Top-5: 0.6423
+DOWNSTREAM | final_nt_xent_lp_tiny (linear_probe, transfer=None) | Top-1: 0.1620 | Top-5: 0.3602

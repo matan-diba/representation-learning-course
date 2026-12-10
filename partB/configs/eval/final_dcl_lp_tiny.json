@@ -1,0 +1,5 @@
+{
+  "mode": "linear_probe",
+  "encoder_path": "final_dcl.pt",
+  "run_name": "final_dcl_lp_tiny"
+}

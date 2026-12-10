@@ -1,0 +1,10 @@
+{
+  "mode": "pretrain",
+  "loss": "dcl",
+  "temperature": 0.02,
+  "aug": "crop,flip,color,gray,blur",
+  "batch_size": 64,
+  "epochs": 30,
+  "encoder_path": "bs64_dcl.pt",
+  "run_name": "bs64_dcl"
+}

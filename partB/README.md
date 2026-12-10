@@ -27,13 +27,32 @@ Outputs (encoders, TensorBoard logs, `results_partB.txt`) go to `--out_dir` (def
 in `results_partB.txt` is skipped, so an interrupted sweep can simply be restarted (`--force` re-runs).
 
 ## Stages (what was run, in order)
+All commands are run from `partB/`; `$OUT` is the output folder (encoders, TensorBoard logs, `results_partB.txt`).
 ```bash
-python make_configs.py tune                                   # 3 losses x tau in {0.1, 0.2, 0.5}, 30 epochs (proxy), selection by val k-NN
-for f in configs/tune/*.json; do python train.py --config $f; done
-python make_configs.py aug --tau <best NT-Xent tau>            # singles, all pairs, default recipe, none
-for f in configs/aug/*.json; do python train.py --config $f; done
-python make_configs.py batch --taus nt_xent=..,nt_logistic=..,dcl=..    # second batch size (64)
-python make_configs.py final --taus ... --best_loss ... --best_aug ... --epochs 100   # full runs + evaluations
-python analyze_results.py --results outputs/results_partB.txt --out figs
+# 1) temperature tuning, 30-epoch proxy runs, selection by validation k-NN + collapse check
+python make_configs.py tune          # NT-Xent, DCL: tau in {0.02,0.05,0.1,0.2,0.5}; NT-Logistic: {0.1,0.2,0.5}
+for f in configs/tune/*.json; do python train.py --config $f --out_dir $OUT; done
+
+# 2) augmentation ablation with NT-Xent (tau = 0.05): 5 singles, 10 pairs, all five, none
+python make_configs.py aug --tau 0.05
+for f in configs/aug/*.json; do python train.py --config $f --out_dir $OUT; done
+
+# 3) second batch size (64) for each loss
+python make_configs.py batch --taus nt_xent=0.05,nt_logistic=0.2,dcl=0.02
+for f in configs/batch/*.json; do python train.py --config $f --out_dir $OUT; done
+
+# 4) final models (100 epochs) + k-NN and linear probe on Tiny-ImageNet and CIFAR-100
+python make_configs.py final --taus nt_xent=0.05,nt_logistic=0.2,dcl=0.02 --best_loss nt_xent --best_aug crop,color --epochs 100
+for f in configs/final/*.json configs/eval/*.json; do python train.py --config $f --out_dir $OUT; done
+
+# tables and figures
+python viz_augmentations.py --out $OUT/figs/aug_examples.png
+python analyze_results.py --results $OUT/results_partB.txt --out $OUT/figs
 ```
-Seeds are fixed (`--seed`, default 42). Datasets and checkpoints are not committed.
+The generated configs of every stage are committed in `configs/`. `results/results_partB.txt` holds one line per run
+(validation/test k-NN, alignment, uniformity, collapse check, linear probe). `notebooks/colab_launcher_partB.ipynb` is a thin Colab
+launcher that runs the same commands in the background.
+
+## Selected settings
+NT-Xent tau 0.05, DCL tau 0.02, NT-Logistic tau 0.2 (NT-Xent tau 0.02 has a higher k-NN but fails the collapse check); best augmentation
+recipe `crop,color`. Seeds are fixed (`--seed`, default 42). Datasets and checkpoints are not committed.

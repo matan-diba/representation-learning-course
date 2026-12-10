@@ -50,8 +50,10 @@ def main():
     tune.sort(key=lambda r: (r["loss"], float(r["tau"])))
     table(tune, ["name", "loss", "tau", "val", "align", "unif", "zstd_scaled"], "Tuning (val k-NN %)")
     for loss in sorted({r["loss"] for r in tune}):
-        best = max((r for r in tune if r["loss"] == loss), key=lambda r: r["val"])
-        print(f"best tau for {loss}: {best['tau']} (val k-NN {best['val']:.2f}%)")
+        # selection rule: best validation k-NN among runs that pass the collapse check (zstd_scaled >= 0.9)
+        ok = [r for r in tune if r["loss"] == loss and float(r["zstd_scaled"]) >= 0.9]
+        best = max(ok, key=lambda r: r["val"])
+        print(f"best tau for {loss}: {best['tau']} (val k-NN {best['val']:.2f}%, passes collapse check)")
 
     # 2) augmentation ablation heatmap
     aug = {n: r for n, r in rows.items() if n.startswith("aug_")}

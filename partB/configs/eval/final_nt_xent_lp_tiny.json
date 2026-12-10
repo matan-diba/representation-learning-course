@@ -1,0 +1,5 @@
+{
+  "mode": "linear_probe",
+  "encoder_path": "final_nt_xent.pt",
+  "run_name": "final_nt_xent_lp_tiny"
+}

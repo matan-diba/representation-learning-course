@@ -1,0 +1,5 @@
+{
+  "mode": "knn",
+  "encoder_path": "final_nt_xent_best_aug.pt",
+  "run_name": "final_nt_xent_best_aug_knn_tiny"
+}

@@ -1,0 +1,5 @@
+{
+  "mode": "knn",
+  "encoder_path": "final_nt_logistic.pt",
+  "run_name": "final_nt_logistic_knn_tiny"
+}

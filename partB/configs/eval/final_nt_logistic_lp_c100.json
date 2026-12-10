@@ -1,0 +1,6 @@
+{
+  "mode": "linear_probe",
+  "transfer": "CIFAR100",
+  "encoder_path": "final_nt_logistic.pt",
+  "run_name": "final_nt_logistic_lp_c100"
+}

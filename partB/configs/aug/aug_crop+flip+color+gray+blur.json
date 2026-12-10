@@ -1,0 +1,9 @@
+{
+  "mode": "pretrain",
+  "loss": "nt_xent",
+  "temperature": 0.05,
+  "aug": "crop,flip,color,gray,blur",
+  "epochs": 30,
+  "encoder_path": "aug_crop+flip+color+gray+blur.pt",
+  "run_name": "aug_crop+flip+color+gray+blur"
+}

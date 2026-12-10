@@ -1,0 +1,5 @@
+{
+  "mode": "knn",
+  "encoder_path": "final_dcl.pt",
+  "run_name": "final_dcl_knn_tiny"
+}

@@ -1,6 +1,6 @@
 """Writes the JSON config files (one per run) into configs/.
 
-    python make_configs.py tune                       # 9 runs: 3 losses x 3 temperatures (proxy, 30 epochs)
+    python make_configs.py tune                       # 13 runs: tau grid per loss (proxy, 30 epochs)
     python make_configs.py aug --tau 0.2              # augmentation ablation with NT-Xent: singles, pairs, default
     python make_configs.py batch --taus nt_xent=0.2,nt_logistic=0.2,dcl=0.2   # second batch size (64)
     python make_configs.py final --taus nt_xent=0.2,nt_logistic=0.2,dcl=0.2 --best_loss dcl --best_aug crop,color \
@@ -48,7 +48,10 @@ def main():
     a = ap.parse_args()
 
     if a.stage == "tune":
-        for loss, tau in itertools.product(LOSSES, [0.1, 0.2, 0.5]):
+        # nt_xent and dcl kept improving at the edge of the grid, so their range was extended down to 0.02
+        grid = {"nt_xent": [0.02, 0.05, 0.1, 0.2, 0.5], "dcl": [0.02, 0.05, 0.1, 0.2, 0.5],
+                "nt_logistic": [0.1, 0.2, 0.5]}
+        for loss, tau in [(l, t) for l in LOSSES for t in grid[l]]:
             n = f"tune_{loss}_t{tau}"
             write("tune", n, mode="pretrain", loss=loss, temperature=tau, aug=DEFAULT_AUG,
                   epochs=a.proxy_epochs, encoder_path=n + ".pt")

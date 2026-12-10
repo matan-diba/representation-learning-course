@@ -1,0 +1,9 @@
+{
+  "mode": "pretrain",
+  "loss": "nt_xent",
+  "temperature": 0.05,
+  "aug": "flip,color",
+  "epochs": 30,
+  "encoder_path": "aug_flip+color.pt",
+  "run_name": "aug_flip+color"
+}

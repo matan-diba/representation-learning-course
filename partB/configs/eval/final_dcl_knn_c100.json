@@ -1,0 +1,6 @@
+{
+  "mode": "knn",
+  "transfer": "CIFAR100",
+  "encoder_path": "final_dcl.pt",
+  "run_name": "final_dcl_knn_c100"
+}

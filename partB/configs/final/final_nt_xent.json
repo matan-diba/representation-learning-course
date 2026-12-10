@@ -1,0 +1,10 @@
+{
+  "mode": "pretrain",
+  "loss": "nt_xent",
+  "temperature": 0.05,
+  "aug": "crop,flip,color,gray,blur",
+  "epochs": 100,
+  "eval_test": true,
+  "encoder_path": "final_nt_xent.pt",
+  "run_name": "final_nt_xent"
+}
